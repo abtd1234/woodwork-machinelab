@@ -73,9 +73,7 @@ footer{
 .hidden{display:none}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>Woodwork MachineLab</h1>
 <p>Woodworking Technology Learning Application</p>
@@ -84,7 +82,6 @@ footer{
 Switch to Amharic
 </button>
 </header>
-
 <nav>
 <button onclick="showPage('home')">Home</button>
 <button onclick="showPage('machines')">Machines</button>
@@ -92,9 +89,7 @@ Switch to Amharic
 <button onclick="showPage('quiz')">Quiz</button>
 <button onclick="showPage('about')">About</button>
 </nav>
-
 <main class="container">
-
 <section id="home">
 <div class="card">
 <h2 class="en">Welcome to Woodwork MachineLab</h2>
@@ -108,7 +103,6 @@ applications and general workshop safety.
 አጠቃቀማቸውና የደህንነት መመሪያዎች ይማሩ።
 </p>
 </div>
-
 <div class="card">
 <h3>Learning Modules</h3>
 <p>1. Introduction to Woodworking Machines</p>
@@ -118,14 +112,11 @@ applications and general workshop safety.
 <p>5. Assessment and Quiz</p>
 </div>
 </section>
-
 <section id="machines" class="hidden">
 <h2>Woodworking Machines</h2>
 <input id="search" placeholder="Search machine..."
 oninput="searchMachines()">
-
 <div id="machineList">
-
 <div class="card machine">
 <h3>Table Saw</h3>
 <span class="tag">Cutting Machine</span>
@@ -133,7 +124,6 @@ oninput="searchMachines()">
 <p><b>Parts:</b> Table, blade, fence, motor and guard.</p>
 <p><b>Safety:</b> Requires trained supervision and proper guarding.</p>
 </div>
-
 <div class="card machine">
 <h3>Band Saw</h3>
 <span class="tag">Cutting Machine</span>
@@ -141,7 +131,6 @@ oninput="searchMachines()">
 <p><b>Parts:</b> Blade, wheels, table and guides.</p>
 <p><b>Safety:</b> Keep guards in place and follow instructor guidance.</p>
 </div>
-
 <div class="card machine">
 <h3>Drill Press</h3>
 <span class="tag">Drilling Machine</span>
@@ -149,7 +138,6 @@ oninput="searchMachines()">
 <p><b>Parts:</b> Base, column, table, spindle and chuck.</p>
 <p><b>Safety:</b> Work must be properly secured by a trained operator.</p>
 </div>
-
 <div class="card machine">
 <h3>Wood Lathe</h3>
 <span class="tag">Turning Machine</span>
@@ -157,7 +145,6 @@ oninput="searchMachines()">
 <p><b>Parts:</b> Bed, headstock, tailstock and tool rest.</p>
 <p><b>Safety:</b> Requires instructor supervision and machine guards.</p>
 </div>
-
 <div class="card machine">
 <h3>Thickness Planer</h3>
 <span class="tag">Planing Machine</span>
@@ -165,7 +152,6 @@ oninput="searchMachines()">
 <p><b>Parts:</b> Cutter head, feed rollers, table and motor.</p>
 <p><b>Safety:</b> Never bypass guards or operate without training.</p>
 </div>
-
 <div class="card machine">
 <h3>Jointer</h3>
 <span class="tag">Surfacing Machine</span>
@@ -173,10 +159,8 @@ oninput="searchMachines()">
 <p><b>Parts:</b> Infeed table, outfeed table, fence and cutter head.</p>
 <p><b>Safety:</b> Operation requires qualified supervision.</p>
 </div>
-
 </div>
 </section>
-
 <section id="safety" class="hidden">
 <h2>Workshop Safety</h2>
 <div class="card">
@@ -192,7 +176,6 @@ oninput="searchMachines()">
 </ul>
 </div>
 </section>
-
 <section id="quiz" class="hidden">
 <h2>Knowledge Test</h2>
 <div class="card">
@@ -201,25 +184,21 @@ oninput="searchMachines()">
 <label><input type="radio" name="q1" value="b"> Drill Press</label><br>
 <label><input type="radio" name="q1" value="c"> Wood Lathe</label>
 </div>
-
 <div class="card">
 <p><b>2. What is the purpose of machine guards?</b></p>
 <label><input type="radio" name="q2" value="a"> Decoration</label><br>
 <label><input type="radio" name="q2" value="b"> Safety</label><br>
 <label><input type="radio" name="q2" value="c"> Painting</label>
 </div>
-
 <div class="card">
 <p><b>3. Which machine is used for turning wood?</b></p>
 <label><input type="radio" name="q3" value="a"> Wood Lathe</label><br>
 <label><input type="radio" name="q3" value="b"> Drill Press</label><br>
 <label><input type="radio" name="q3" value="c"> Jointer</label>
 </div>
-
 <button onclick="checkQuiz()">Submit Answers</button>
 <h3 id="result"></h3>
 </section>
-
 <section id="about" class="hidden">
 <div class="card">
 <h2>About This Application</h2>
@@ -233,42 +212,31 @@ and teachers.
 <p>Version: 1.0</p>
 </div>
 </section>
-
 </main>
-
 <footer>
 <p>Woodwork MachineLab</p>
 <p>Educational Learning Platform</p>
 </footer>
-
 <script>
 let amharic=false;
-
 function showPage(id){
  document.querySelectorAll('main section')
  .forEach(s=>s.classList.add('hidden'));
-
  document.getElementById(id).classList.remove('hidden');
  window.scrollTo(0,0);
 }
-
 function changeLanguage(){
  amharic=!amharic;
-
  document.querySelectorAll('.en')
  .forEach(e=>e.classList.toggle('hidden',amharic));
-
  document.querySelectorAll('.am')
  .forEach(e=>e.classList.toggle('hidden',!amharic));
-
  document.getElementById('langBtn').textContent=
  amharic?'Switch to English':'Switch to Amharic';
 }
-
 function searchMachines(){
  let value=document.getElementById('search')
  .value.toLowerCase();
-
  document.querySelectorAll('.machine')
  .forEach(card=>{
  card.style.display=
@@ -276,11 +244,9 @@ function searchMachines(){
  ?'block':'none';
  });
 }
-
 function checkQuiz(){
  let answers={q1:'b',q2:'b',q3:'a'};
  let score=0;
-
  for(let q in answers){
  let selected=document.querySelector(
  'input[name="'+q+'"]:checked'
@@ -289,7 +255,6 @@ function checkQuiz(){
  score++;
  }
  }
-
  document.getElementById('result').textContent=
  'Your Score: '+score+' / 3';
 }
