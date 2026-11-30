@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woodwork MachineLab</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#1e293b;
+}
+header{
+ background:#164e63;
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{margin:0 0 8px}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:12px;
+ background:#fff;
+}
+button{
+ border:0;
+ padding:11px 16px;
+ border-radius:7px;
+ background:#0e7490;
+ color:white;
+ cursor:pointer;
+}
+button:hover{background:#155e75}
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:15px;
+}
+input,select{
+ width:100%;
+ padding:12px;
+ margin:10px 0;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+}
+.card{
+ background:white;
+ padding:17px;
+ margin:12px 0;
+ border-radius:10px;
+ box-shadow:0 2px 7px #0001;
+}
+.card h3{color:#0e7490}
+.tag{
+ display:inline-block;
+ background:#cffafe;
+ padding:5px 9px;
+ border-radius:5px;
+ font-size:12px;
+}
+footer{
+ text-align:center;
+ background:#164e63;
+ color:white;
+ padding:20px;
+ margin-top:25px;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Woodwork MachineLab</h1>
+<p>Woodworking Technology Learning Application</p>
+<p>የእንጨት ሥራ ቴክኖሎጂ መማሪያ</p>
+<button onclick="changeLanguage()" id="langBtn">
+Switch to Amharic
+</button>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('machines')">Machines</button>
+<button onclick="showPage('safety')">Safety</button>
+<button onclick="showPage('quiz')">Quiz</button>
+<button onclick="showPage('about')">About</button>
+</nav>
+
+<main class="container">
+
+<section id="home">
+<div class="card">
+<h2 class="en">Welcome to Woodwork MachineLab</h2>
+<h2 class="am hidden">ወደ Woodwork MachineLab እንኳን በደህና መጡ</h2>
+<p class="en">
+Learn about woodworking machines, their parts,
+applications and general workshop safety.
+</p>
+<p class="am hidden">
+ስለ እንጨት ሥራ ማሽኖች፣ ክፍሎቻቸው፣
+አጠቃቀማቸውና የደህንነት መመሪያዎች ይማሩ።
+</p>
+</div>
+
+<div class="card">
+<h3>Learning Modules</h3>
+<p>1. Introduction to Woodworking Machines</p>
+<p>2. Machine Parts and Functions</p>
+<p>3. Applications of Machines</p>
+<p>4. Workshop Safety</p>
+<p>5. Assessment and Quiz</p>
+</div>
+</section>
+
+<section id="machines" class="hidden">
+<h2>Woodworking Machines</h2>
+<input id="search" placeholder="Search machine..."
+oninput="searchMachines()">
+
+<div id="machineList">
+
+<div class="card machine">
+<h3>Table Saw</h3>
+<span class="tag">Cutting Machine</span>
+<p><b>Function:</b> Used for straight cutting of wood.</p>
+<p><b>Parts:</b> Table, blade, fence, motor and guard.</p>
+<p><b>Safety:</b> Requires trained supervision and proper guarding.</p>
+</div>
+
+<div class="card machine">
+<h3>Band Saw</h3>
+<span class="tag">Cutting Machine</span>
+<p><b>Function:</b> Used for cutting curved and straight shapes.</p>
+<p><b>Parts:</b> Blade, wheels, table and guides.</p>
+<p><b>Safety:</b> Keep guards in place and follow instructor guidance.</p>
+</div>
+
+<div class="card machine">
+<h3>Drill Press</h3>
+<span class="tag">Drilling Machine</span>
+<p><b>Function:</b> Used for making holes in materials.</p>
+<p><b>Parts:</b> Base, column, table, spindle and chuck.</p>
+<p><b>Safety:</b> Work must be properly secured by a trained operator.</p>
+</div>
+
+<div class="card machine">
+<h3>Wood Lathe</h3>
+<span class="tag">Turning Machine</span>
+<p><b>Function:</b> Used for producing cylindrical wooden shapes.</p>
+<p><b>Parts:</b> Bed, headstock, tailstock and tool rest.</p>
+<p><b>Safety:</b> Requires instructor supervision and machine guards.</p>
+</div>
+
+<div class="card machine">
+<h3>Thickness Planer</h3>
+<span class="tag">Planing Machine</span>
+<p><b>Function:</b> Used for producing uniform board thickness.</p>
+<p><b>Parts:</b> Cutter head, feed rollers, table and motor.</p>
+<p><b>Safety:</b> Never bypass guards or operate without training.</p>
+</div>
+
+<div class="card machine">
+<h3>Jointer</h3>
+<span class="tag">Surfacing Machine</span>
+<p><b>Function:</b> Used for producing flat reference surfaces.</p>
+<p><b>Parts:</b> Infeed table, outfeed table, fence and cutter head.</p>
+<p><b>Safety:</b> Operation requires qualified supervision.</p>
+</div>
+
+</div>
+</section>
+
+<section id="safety" class="hidden">
+<h2>Workshop Safety</h2>
+<div class="card">
+<h3>General Safety Rules</h3>
+<ul>
+<li>Wear suitable personal protective equipment.</li>
+<li>Receive proper training before machine use.</li>
+<li>Keep guards and safety devices in place.</li>
+<li>Keep the workshop clean and organized.</li>
+<li>Do not operate damaged equipment.</li>
+<li>Follow the teacher's instructions.</li>
+<li>Know the emergency stop location.</li>
+</ul>
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+<h2>Knowledge Test</h2>
+<div class="card">
+<p><b>1. Which machine is associated with drilling holes?</b></p>
+<label><input type="radio" name="q1" value="a"> Band Saw</label><br>
+<label><input type="radio" name="q1" value="b"> Drill Press</label><br>
+<label><input type="radio" name="q1" value="c"> Wood Lathe</label>
+</div>
+
+<div class="card">
+<p><b>2. What is the purpose of machine guards?</b></p>
+<label><input type="radio" name="q2" value="a"> Decoration</label><br>
+<label><input type="radio" name="q2" value="b"> Safety</label><br>
+<label><input type="radio" name="q2" value="c"> Painting</label>
+</div>
+
+<div class="card">
+<p><b>3. Which machine is used for turning wood?</b></p>
+<label><input type="radio" name="q3" value="a"> Wood Lathe</label><br>
+<label><input type="radio" name="q3" value="b"> Drill Press</label><br>
+<label><input type="radio" name="q3" value="c"> Jointer</label>
+</div>
+
+<button onclick="checkQuiz()">Submit Answers</button>
+<h3 id="result"></h3>
+</section>
+
+<section id="about" class="hidden">
+<div class="card">
+<h2>About This Application</h2>
+<p>
+Woodwork MachineLab is an educational application
+designed to support Woodwork Technology students
+and teachers.
+</p>
+<p>Language: English and Amharic</p>
+<p>Platform: Web and Android</p>
+<p>Version: 1.0</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>Woodwork MachineLab</p>
+<p>Educational Learning Platform</p>
+</footer>
+
+<script>
+let amharic=false;
+
+function showPage(id){
+ document.querySelectorAll('main section')
+ .forEach(s=>s.classList.add('hidden'));
+
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo(0,0);
+}
+
+function changeLanguage(){
+ amharic=!amharic;
+
+ document.querySelectorAll('.en')
+ .forEach(e=>e.classList.toggle('hidden',amharic));
+
+ document.querySelectorAll('.am')
+ .forEach(e=>e.classList.toggle('hidden',!amharic));
+
+ document.getElementById('langBtn').textContent=
+ amharic?'Switch to English':'Switch to Amharic';
+}
+
+function searchMachines(){
+ let value=document.getElementById('search')
+ .value.toLowerCase();
+
+ document.querySelectorAll('.machine')
+ .forEach(card=>{
+ card.style.display=
+ card.textContent.toLowerCase().includes(value)
+ ?'block':'none';
+ });
+}
+
+function checkQuiz(){
+ let answers={q1:'b',q2:'b',q3:'a'};
+ let score=0;
+
+ for(let q in answers){
+ let selected=document.querySelector(
+ 'input[name="'+q+'"]:checked'
+ );
+ if(selected && selected.value===answers[q]){
+ score++;
+ }
+ }
+
+ document.getElementById('result').textContent=
+ 'Your Score: '+score+' / 3';
+}
+</script>
+
+</body>
+</html>
