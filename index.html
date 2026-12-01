@@ -1101,9 +1101,9 @@ function changeLanguage(){
 function searchMachines(){
   let value = document.getElementById('search').value.toLowerCase().trim();
 
-  document.querySelectorAll('.machine').forEach(card => {
+  document.querySelectorAll('#machineList .machine').forEach(card => {
     let text = card.innerText.toLowerCase();
-    card.style.display = text.includes(value) ? 'block' : 'none';
+    card.style.display = text.includes(value) ? '' : 'none';
   });
 }
 function checkQuiz(){
