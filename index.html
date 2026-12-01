@@ -1099,14 +1099,13 @@ function changeLanguage(){
  amharic?'Switch to English':'Switch to Amharic';
 }
 function searchMachines(){
- let value=document.getElementById('search')
- .value.toLowerCase();
- document.querySelectorAll('.machine')
- .forEach(card=>{
- card.style.display=
- card.textContent.toLowerCase().includes(value)
- ?'block':'none';
- });
+  let value = document.getElementById('search').value.toLowerCase().trim();
+
+  document.querySelectorAll('.machine').forEach(card => {
+    let text = card.innerText.toLowerCase();
+
+    card.style.display = text.includes(value) ? 'block' : 'none';
+  });
 }
 function checkQuiz(){
  let answers={q1:'b',q2:'b',q3:'a'};
