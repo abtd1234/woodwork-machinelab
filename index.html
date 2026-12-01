@@ -1103,7 +1103,6 @@ function searchMachines(){
 
   document.querySelectorAll('.machine').forEach(card => {
     let text = card.innerText.toLowerCase();
-
     card.style.display = text.includes(value) ? 'block' : 'none';
   });
 }
