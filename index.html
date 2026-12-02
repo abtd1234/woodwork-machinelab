@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Woodwork MachineLab</title>
 <style>
+.machine-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 10px;
+} 
 *{box-sizing:border-box}
 body{
  margin:0;
@@ -126,6 +133,10 @@ oninput="searchMachines()">
 </div>
 <div class="card machine">
 <div>
+<img
+  src="images/band-saw.jpg"
+  alt="Band Saw Machine"
+  class="machine-image"> 
   <h3 class="en">Band Saw</h3>
   <h3 class="am hidden">ባንድ ሶው</h3>
   <span class="tag en">Cutting Machine</span>
