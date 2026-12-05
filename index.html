@@ -1132,12 +1132,16 @@ function changeLanguage(){
  amharic?'Switch to English':'Switch to Amharic';
 }
 function searchMachines(){
-  let value = document.getElementById('search').value.toLowerCase().trim();
-  document.querySelectorAll('#machineList .machine').forEach(card => {
-    let text = card.innerText.toLowerCase();
-    card.style.display = text.includes(value) ? '' : 'none';
-  });
-}
+  let value = document.getElementById('search').value
+    .toLowerCase().trim();
+
+  document.querySelectorAll('#machineList .machine')
+    .forEach(card => {
+      let text = card.innerText.toLowerCase();
+      card.style.display =
+        text.includes(value) ? '' : 'none';
+    });
+}  
 function checkQuiz(){
  let answers={q1:'b',q2:'b',q3:'a'};
  let score=0;
