@@ -1220,6 +1220,66 @@ Calculate Cost
 <h3 class="am hidden">5. ቀጣይነት</h3>
 <p class="am hidden">የ5S አሰራርን በቀጣይነት መጠበቅ።</p>
  </section> 
+<section class="lesson">
+
+<h2 class="en">Woodwork Workshop Safety</h2>
+<h2 class="am hidden">የእንጨት ሥራ ወርክሾፕ ደህንነት</h2>
+
+<h3 class="en">1. Personal Protective Equipment</h3>
+<h3 class="am hidden">1. የግል መከላከያ መሳሪያዎች</h3>
+
+<p class="en">Wear safety goggles, hearing protection and suitable work clothing.</p>
+<p class="am hidden">የዓይን መከላከያ፣ የጆሮ መከላከያና ተስማሚ የሥራ ልብስ ይጠቀሙ።</p>
+
+<h3 class="en">2. Machine Safety</h3>
+<h3 class="am hidden">2. የማሽን ደህንነት</h3>
+
+<p class="en">Check machine guards before operation.</p>
+<p class="am hidden">ማሽንን ከማስኬድ በፊት የመከላከያ ሽፋኖቹን ይፈትሹ።</p>
+
+<h3 class="en">3. Workshop Cleanliness</h3>
+<h3 class="am hidden">3. የወርክሾፕ ንጽህና</h3>
+
+<p class="en">Keep the working area clean and organized.</p>
+<p class="am hidden">የሥራ ቦታውን ንጹህና በሥርዓት ይጠብቁ።</p>
+
+<h3 class="en">4. Emergency Procedures</h3>
+<h3 class="am hidden">4. የአደጋ ጊዜ አሰራር</h3>
+
+<p class="en">Know the emergency stop and report unsafe conditions.</p>
+<p class="am hidden">የአደጋ ጊዜ ማቆሚያን ይወቁ፤ አደገኛ ሁኔታዎችንም ያሳውቁ።</p>
+
+</section>  
+<section class="lesson">
+
+<h2 class="en">Workshop Safety Quiz</h2>
+<h2 class="am hidden">የወርክሾፕ ደህንነት ፈተና</h2>
+
+<p>1. What protects your eyes?</p>
+<p>ዓይኖችን የሚከላከለው ምንድን ነው?</p>
+
+<label><input type="radio" name="s1" value="a"> Gloves</label>
+<label><input type="radio" name="s1" value="b"> Safety goggles</label>
+
+<p>2. What should you check before using a machine?</p>
+<p>ማሽን ከመጠቀም በፊት ምን መፈተሽ አለበት?</p>
+
+<label><input type="radio" name="s2" value="a"> Machine guards</label>
+<label><input type="radio" name="s2" value="b"> Paint color</label>
+
+<p>3. What should you do when you notice an unsafe condition?</p>
+<p>አደገኛ ሁኔታ ሲያጋጥምህ ምን ማድረግ አለብህ?</p>
+
+<label><input type="radio" name="s3" value="a"> Ignore it</label>
+<label><input type="radio" name="s3" value="b"> Report it</label>
+
+<button type="button" onclick="checkSafetyQuiz()">
+Submit Quiz
+</button>
+
+<p id="safetyResult"></p>
+
+</section>  
 <script>
  function calculateCost(){
 
@@ -1257,6 +1317,32 @@ let volume=l*w*t;
 document.getElementById('woodResult').textContent=
 "Area: "+area.toFixed(3)+" m² | Volume: "+volume.toFixed(3)+" m³";
 }
+function checkSafetyQuiz(){
+
+let answers = {
+s1:'b',
+s2:'a',
+s3:'b'
+};
+
+let score = 0;
+
+for(let q in answers){
+
+let selected = document.querySelector(
+'input[name="'+q+'"]:checked'
+);
+
+if(selected && selected.value === answers[q]){
+score++;
+}
+
+}
+
+document.getElementById('safetyResult').textContent =
+'Your Score: '+score+' / 3';
+
+}  
 </script>
 </body>
 </html>
